@@ -1,3 +1,7 @@
+---
+layout: default
+permalink: /about/
+---
 # About
 
 ![2024-01-22](images/community.qbasic.png)
