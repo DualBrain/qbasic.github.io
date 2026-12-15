@@ -16,15 +16,17 @@ if (typeof window === 'undefined') {
     }).catch(err => { console.error(err); throw err; }));
   });
 } else if (!window.crossOriginIsolated && 'serviceWorker' in navigator) {
+  // The flag only stops a loop (a page that has just reloaded does not reload again). It is cleared at once, so a later refresh that arrives
+  // without the worker in control (a hard refresh, a worker that was replaced) reloads once more instead of staying on "Starting...".
   const key = 'coi-reloaded';
+  const justReloaded = sessionStorage.getItem(key);
+  sessionStorage.removeItem(key);
+  const reload = () => { if (!justReloaded) { sessionStorage.setItem(key, '1'); window.location.reload(); } };
   navigator.serviceWorker.register(document.currentScript.src).then(reg => {
-    reg.addEventListener('updatefound', () => {});
-    if (reg.active && !navigator.serviceWorker.controller && !sessionStorage.getItem(key)) {
-      sessionStorage.setItem(key, '1');
-      window.location.reload();
-    } else if (!reg.active) {
+    if (reg.active && !navigator.serviceWorker.controller) reload();
+    else if (!reg.active) {
       const w = reg.installing || reg.waiting;
-      if (w) w.addEventListener('statechange', () => { if (w.state === 'activated' && !sessionStorage.getItem(key)) { sessionStorage.setItem(key, '1'); window.location.reload(); } });
+      if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') reload(); });
     }
   }).catch(e => console.error('coi service worker failed', e));
 }

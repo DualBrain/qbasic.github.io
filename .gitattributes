@@ -1,0 +1,14 @@
+# The web edition's files are served byte for byte: the .NET loader checks a hash of each one, so git must not change their line endings
+_framework/** -text
+vs/** -text
+fonts/** -text
+/coi.js -text
+/main.js -text
+/shim.js -text
+/terminal.js -text
+/worker.js -text
+/index.html -text
+/style.css -text
+/docs.json -text
+/keywords.json -text
+/version.json -text
