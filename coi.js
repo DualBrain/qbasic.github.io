@@ -16,15 +16,16 @@ if (typeof window === 'undefined') {
     }).catch(err => { console.error(err); throw err; }));
   });
 } else if (window.crossOriginIsolated) {
-  // isolated: the reload did its job, so a later load that bypasses the worker (a hard refresh) may reload again
-  try { sessionStorage.removeItem('coi-reloaded'); } catch (e) { /* storage blocked */ }
+  // isolated: the reload did its job; take its marker out of the address
+  const u = new URL(window.location.href);
+  if (u.searchParams.has('coi')) { u.searchParams.delete('coi'); window.history.replaceState(null, '', u.pathname + u.search + u.hash); }
 } else if ('serviceWorker' in navigator) {
-  // The flag only stops a loop (a page that has just reloaded does not reload again). It is cleared at once, so a later refresh that arrives
-  // without the worker in control (a hard refresh, a worker that was replaced) reloads once more instead of staying on "Starting...".
-  const key = 'coi-reloaded';
-  const justReloaded = sessionStorage.getItem(key);
-  sessionStorage.removeItem(key);
-  const reload = () => { if (!justReloaded) { sessionStorage.setItem(key, '1'); window.location.reload(); } };
+  // The marker in the address only stops a loop: a page that arrives with it has just been reloaded and does not reload again. Nothing is kept
+  // between pages, so a later refresh that arrives without the worker in control (a hard refresh) reloads once more instead of staying on "Starting...".
+  // The reload goes to a different address: going to the same one is treated as a reload, which a hard refresh keeps from the worker.
+  const u = new URL(window.location.href);
+  const justReloaded = u.searchParams.has('coi');
+  const reload = () => { if (!justReloaded) { u.searchParams.set('coi', '1'); window.location.replace(u.href); } };
   navigator.serviceWorker.register(document.currentScript.src).then(reg => {
     if (reg.active && !navigator.serviceWorker.controller) reload();
     else if (!reg.active) {
