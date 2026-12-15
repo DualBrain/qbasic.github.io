@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBasic Pro</title>
+<meta name="description" content="QBasic Pro in your browser: write, run and debug QBasic, GW-BASIC and more, with nothing to install.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fonts-base-uri="fonts">
+
+<header id="top">
+  <a class="brand" href="./" title="QBasic Pro"><img src="icon.png" alt="" width="28" height="28"><span>QBasic Pro</span></a>
+  <span class="tag" title="Still under heavy construction">EARLY ACCESS</span>
+  <div class="menu" id="fileMenu">
+    <button id="fileBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">File &#9662;</button>
+    <div class="menuList left" id="fileList" hidden>
+      <button id="btnNew" title="Start a new, empty program">New</button>
+      <button id="btnOpen" title="Open a .BAS file (or drag one onto the page)">Open&hellip;</button>
+      <hr>
+      <button id="btnSave" title="Save the program as a .BAS file">Save as .BAS</button>
+      <button id="btnShare" title="Copy a link that contains this program">Copy share link</button>
+    </div>
+  </div>
+  <div class="menu" id="examplesMenu">
+    <button id="examplesBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">Examples &#9662;</button>
+    <div class="menuList left" id="examplesList" hidden></div>
+  </div>
+  <div class="menu" id="runMenu">
+    <button id="runBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false" disabled>Run &#9662;</button>
+    <div class="menuList left" id="runList" hidden>
+      <button id="btnStart" title="Run the program from the start (F5 or Ctrl+Enter)">Start <kbd>F5</kbd></button>
+      <button id="btnRestart" title="Stop the program if it is running, then run it again from the start">Restart</button>
+      <button id="btnContinue" disabled title="Continue after a break: comes with the debugger">Continue</button>
+    </div>
+  </div>
+  <button id="btnStop" class="menuBtn stopEntry" hidden title="Stop the program (Ctrl+Break)">&#9632; Stop</button>
+  <nav>
+    <a id="linkSponsor" class="sponsor" href="https://github.com/sponsors/DualBrain" target="_blank" rel="noopener" title="QBasic Pro is free and always will be. Sponsoring is a thank you.">&#9829; Sponsor</a>
+    <div class="menu" id="helpMenu">
+      <button id="helpBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">Help &#9662;</button>
+      <div class="menuList" id="helpList" hidden>
+        <a id="linkDocs" href="#" title="Open the keyword reference (F1)">Keyword reference <kbd>F1</kbd></a>
+        <a href="https://qbasic.com/documentation/" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://qbasic.com/about/" target="_blank" rel="noopener">About</a>
+        <hr>
+        <a id="linkReport" href="#" target="_blank" rel="noopener" title="Opens a GitHub issue; your program is never included">Report a problem</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div id="early" hidden>
+  <span><strong>EARLY ACCESS:</strong> Still under heavy construction. Please watch your step and try not to get injured on this site, as there are certainly rough edges and sharp objects.</span>
+  <button id="earlyClose" title="Dismiss" aria-label="Dismiss">&times;</button>
+</div>
+<main id="main">
+  <section id="left">
+    <div id="editor"></div>
+  </section>
+  <div id="splitter" title="Drag to resize"></div>
+  <section id="right">
+    <div id="screenWrap">
+      <div id="container"><canvas id="screen" tabindex="0"></canvas></div>
+      <div id="screenHint"><span>Press <b>F5</b>, or choose <b>Run &#9656; Start</b>, to start the program.</span></div>
+    </div>
+    <aside id="docs" hidden>
+      <div id="docsBar"><span id="docsTitle">Help</span><span class="grow"></span><button id="docsBack" title="Back">&larr;</button><button id="docsIndex" title="Index">Index</button><button id="docsClose" title="Close">&times;</button></div>
+      <div id="docsBody"></div>
+    </aside>
+  </section>
+</main>
+
+<div id="bottom">
+      <div id="bottomTabs">
+        <button data-tab="problems" class="on">Problems <span id="problemCount"></span></button>
+        <button data-tab="files" id="filesTab" hidden>Files</button>
+        <button data-tab="info">Info</button>
+        <span class="grow"></span>
+        <button id="bottomToggle" title="Hide or show this panel">&#8645;</button>
+      </div>
+      <div id="problems" class="panel"></div>
+      <div id="files" class="panel" hidden></div>
+      <div id="info" class="panel" hidden></div>
+    </div>
+
+<footer id="status">
+  <label class="dialect" title="The BASIC the program is written for">
+    <span id="dialectLabel">QBasic Pro</span>
+    <select id="dialectPick" aria-label="Dialect"></select>
+  </label>
+  <button id="dialectWhy" title="Why this dialect?" hidden>?</button>
+  <label class="dialect" title="How fast programs run. Classic paces them like a late-1980s PC, which programs that time themselves with empty loops (GORILLA.BAS) expect.">
+    <span id="speedLabel">Speed: Full</span>
+    <select id="speedPick" aria-label="Speed"><option value="">Automatic&nbsp;&nbsp;&nbsp;</option><option value="full">Full&nbsp;&nbsp;&nbsp;</option><option value="classic">Classic&nbsp;&nbsp;&nbsp;</option></select>
+  </label>
+  <span id="statusPos">Ln 1, Col 1</span>
+  <span id="statusChars">0 characters</span>
+  <span class="grow"></span>
+  <span id="statusRun"></span>
+  <span id="statusVersion"></span>
+</footer>
+
+<div id="dropHint" hidden>Drop a .BAS file to open it</div>
+<div id="toast" hidden></div>
+<dialog id="whyDialog"><form method="dialog"><h3 id="whyTitle"></h3><div id="whyBody"></div><p><button>Close</button></p></form></dialog>
+<input type="file" id="fileInput" accept=".bas,.bi,.txt,.mak,.zip,.BAS,.BI,.TXT,.ZIP" hidden>
+
+<script src="coi.js"></script>
+<script src="shim.js"></script>
+<script src="terminal.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
