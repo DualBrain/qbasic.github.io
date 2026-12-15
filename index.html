@@ -16,16 +16,18 @@
   <div class="menu" id="fileMenu">
     <button id="fileBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">File &#9662;</button>
     <div class="menuList left" id="fileList" hidden>
-      <button id="btnNew" title="Start a new, empty program">New</button>
-      <button id="btnOpen" title="Open a .BAS file (or drag one onto the page)">Open&hellip;</button>
+      <button id="btnNew" title="Clear the program and start a new one">New Program</button>
+      <button id="btnOpen" title="Open a program from the diskette">Open Program&hellip;</button>
+      <button id="btnSave" title="Save the file in the editor on the diskette (Ctrl+S)">Save</button>
+      <button id="btnSaveAs" title="Save the file in the editor on the diskette under a name">Save As&hellip;</button>
+      <button id="btnSaveAll" title="Save every loaded file on the diskette">Save All</button>
       <hr>
-      <button id="btnSave" title="Save the program as a .BAS file">Save as .BAS</button>
-      <button id="btnShare" title="Copy a link that contains this program">Copy share link</button>
+      <button id="btnCreate" title="Make a new file that belongs to this program">Create File&hellip;</button>
+      <button id="btnLoad" title="Add a file from the diskette to this program">Load File&hellip;</button>
+      <button id="btnUnload" title="Take a file out of this program">Unload File&hellip;</button>
+      <hr>
+      <button id="btnDiskette" title="Manage the program's disk: folders and files, upload, download">Diskette&hellip;</button>
     </div>
-  </div>
-  <div class="menu" id="examplesMenu">
-    <button id="examplesBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">Examples &#9662;</button>
-    <div class="menuList left" id="examplesList" hidden></div>
   </div>
   <div class="menu" id="runMenu">
     <button id="runBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false" disabled>Run &#9662;</button>
@@ -33,11 +35,14 @@
       <button id="btnStart" title="Run the program from the start (F5 or Ctrl+Enter)">Start <kbd>F5</kbd></button>
       <button id="btnRestart" title="Stop the program if it is running, then run it again from the start">Restart</button>
       <button id="btnContinue" disabled title="Continue after a break: comes with the debugger">Continue</button>
+      <hr>
+      <button id="btnSetMain" title="Choose the module the program starts in">Set Main Module&hellip;</button>
     </div>
   </div>
   <button id="btnStop" class="menuBtn stopEntry" hidden title="Stop the program (Ctrl+Break)">&#9632; Stop</button>
   <nav>
     <a id="linkSponsor" class="sponsor" href="https://github.com/sponsors/DualBrain" target="_blank" rel="noopener" title="QBasic Pro is free and always will be. Sponsoring is a thank you.">&#9829; Sponsor</a>
+    <button id="examplesBtn" class="menuBtn" title="Browse example programs">Examples</button>
     <div class="menu" id="helpMenu">
       <button id="helpBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">Help &#9662;</button>
       <div class="menuList" id="helpList" hidden>
@@ -57,6 +62,7 @@
 </div>
 <main id="main">
   <section id="left">
+    <div id="modBar" title="The files of the program: click one to edit it"></div>
     <div id="editor"></div>
   </section>
   <div id="splitter" title="Drag to resize"></div>
@@ -75,13 +81,11 @@
 <div id="bottom">
       <div id="bottomTabs">
         <button data-tab="problems" class="on">Problems <span id="problemCount"></span></button>
-        <button data-tab="files" id="filesTab" hidden>Files</button>
         <button data-tab="info">Info</button>
         <span class="grow"></span>
         <button id="bottomToggle" title="Hide or show this panel">&#8645;</button>
       </div>
       <div id="problems" class="panel"></div>
-      <div id="files" class="panel" hidden></div>
       <div id="info" class="panel" hidden></div>
     </div>
 
@@ -104,6 +108,7 @@
 
 <div id="dropHint" hidden>Drop a .BAS file to open it</div>
 <div id="toast" hidden></div>
+<dialog id="disketteDialog"><h3>Diskette</h3><div id="files"></div><div class="dialogButtons"><button id="disketteClose">Close</button></div></dialog>
 <dialog id="whyDialog"><form method="dialog"><h3 id="whyTitle"></h3><div id="whyBody"></div><p><button>Close</button></p></form></dialog>
 <input type="file" id="fileInput" accept=".bas,.bi,.txt,.mak,.zip,.BAS,.BI,.TXT,.ZIP" hidden>
 
