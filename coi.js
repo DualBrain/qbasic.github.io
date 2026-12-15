@@ -15,7 +15,10 @@ if (typeof window === 'undefined') {
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     }).catch(err => { console.error(err); throw err; }));
   });
-} else if (!window.crossOriginIsolated && 'serviceWorker' in navigator) {
+} else if (window.crossOriginIsolated) {
+  // isolated: the reload did its job, so a later load that bypasses the worker (a hard refresh) may reload again
+  try { sessionStorage.removeItem('coi-reloaded'); } catch (e) { /* storage blocked */ }
+} else if ('serviceWorker' in navigator) {
   // The flag only stops a loop (a page that has just reloaded does not reload again). It is cleared at once, so a later refresh that arrives
   // without the worker in control (a hard refresh, a worker that was replaced) reloads once more instead of staying on "Starting...".
   const key = 'coi-reloaded';
