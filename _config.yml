@@ -1,3 +1,4 @@
 theme: jekyll-theme-midnight
 title: Community QBasic
-description: Rebooting the QBasic we all know and love!
+description: Rebooting the QBasic we all know and love!include:
+  - _framework
