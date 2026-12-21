@@ -249,3 +249,22 @@ dialog.examplesDialog[open] { display: flex; }
 .exReadme pre code { background: transparent; padding: 0; }
 .exReadme table { border-collapse: collapse; }
 .exReadme th, .exReadme td { border: 1px solid var(--line); padding: 3px 8px; }
+
+#statusSerial.statusLink { background: transparent; border: 0; padding: 0 6px; color: var(--fg); font: inherit; cursor: pointer; }
+#statusSerial.statusLink:hover { background: var(--panel2); }
+#serialDialog { max-width: 520px; }
+#serialDialog .hint { color: var(--dim); font-size: 13px; }
+#serialDialog label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+#serialDialog select { flex: 1 1 auto; }
+#serialState { min-height: 1.4em; font-variant-numeric: tabular-nums; }
+
+/* the diskette mode switch: a floppy disk, struck through and dimmed in single-file mode */
+.menuList [hidden] { display: none !important; }
+.statusDisk { background: transparent; border: 0; padding: 0 4px; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; opacity: .55; }
+.statusDisk:hover { background: var(--panel2); opacity: 1; }
+.statusDisk.on { opacity: 1; }
+.statusDisk.on .body { fill: #2f6fe0; stroke: #2f6fe0; }
+.statusDisk.on .shutter { fill: #c9d3e6; opacity: 1; }
+.statusDisk.on .label { fill: #fff; stroke: #fff; }
+.statusDisk .slash { display: inline; }
+.statusDisk.on .slash { display: none; }

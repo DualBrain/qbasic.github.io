@@ -16,17 +16,17 @@
   <div class="menu" id="fileMenu">
     <button id="fileBtn" class="menuBtn" aria-haspopup="true" aria-expanded="false">File &#9662;</button>
     <div class="menuList left" id="fileList" hidden>
-      <button id="btnNew" title="Clear the program and start a new one">New Program</button>
+      <button id="btnNew" title="Clear the program and start a new one">New</button>
       <button id="btnOpen" title="Open a program from the diskette">Open Program&hellip;</button>
       <button id="btnSave" title="Save the file in the editor on the diskette (Ctrl+S)">Save</button>
       <button id="btnSaveAs" title="Save the file in the editor on the diskette under a name">Save As&hellip;</button>
-      <button id="btnSaveAll" title="Save every loaded file on the diskette">Save All</button>
-      <hr>
-      <button id="btnCreate" title="Make a new file that belongs to this program">Create File&hellip;</button>
-      <button id="btnLoad" title="Add a file from the diskette to this program">Load File&hellip;</button>
-      <button id="btnUnload" title="Take a file out of this program">Unload File&hellip;</button>
-      <hr>
-      <button id="btnDiskette" title="Manage the program's disk: folders and files, upload, download">Diskette&hellip;</button>
+      <button id="btnSaveAll" class="dm" title="Save every loaded file on the diskette">Save All</button>
+      <hr class="dm">
+      <button id="btnCreate" class="dm" title="Make a new file that belongs to this program">Create File&hellip;</button>
+      <button id="btnLoad" class="dm" title="Add a file from the diskette to this program">Load File&hellip;</button>
+      <button id="btnUnload" class="dm" title="Take a file out of this program">Unload File&hellip;</button>
+      <hr class="dm">
+      <button id="btnDiskette" class="dm" title="Manage the program's disk: folders and files, upload, download">Diskette&hellip;</button>
     </div>
   </div>
   <div class="menu" id="runMenu">
@@ -35,8 +35,8 @@
       <button id="btnStart" title="Run the program from the start (F5 or Ctrl+Enter)">Start <kbd>F5</kbd></button>
       <button id="btnRestart" title="Stop the program if it is running, then run it again from the start">Restart</button>
       <button id="btnContinue" disabled title="Continue after a break: comes with the debugger">Continue</button>
-      <hr>
-      <button id="btnSetMain" title="Choose the module the program starts in">Set Main Module&hellip;</button>
+      <hr class="dm">
+      <button id="btnSetMain" class="dm" title="Choose the module the program starts in">Set Main Module&hellip;</button>
     </div>
   </div>
   <button id="btnStop" class="menuBtn stopEntry" hidden title="Stop the program (Ctrl+Break)">&#9632; Stop</button>
@@ -90,6 +90,9 @@
     </div>
 
 <footer id="status">
+  <button id="statusDisk" class="statusDisk" aria-pressed="false" title="Single-file mode">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="body" d="M2 1.5h10.2L14.5 3.8V14a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><rect class="shutter" x="4" y="1.6" width="6.4" height="3.6" fill="currentColor" opacity=".55"/><rect class="label" x="3.6" y="8.6" width="8.8" height="5.4" rx=".4" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="8.6" y="2.4" width="1.2" height="2" fill="var(--panel)"/><path class="slash" d="M1.5 14.5L14.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
   <label class="dialect" title="The BASIC the program is written for">
     <span id="dialectLabel">QBasic Pro</span>
     <select id="dialectPick" aria-label="Dialect"></select>
@@ -102,6 +105,8 @@
   <span id="statusPos">Ln 1, Col 1</span>
   <span id="statusChars">0 characters</span>
   <span class="grow"></span>
+  <button id="statusSerial" class="statusLink" hidden title="COM1, the serial port of the program"></button>
+  <span id="statusMidi" hidden title="MIDI keyboard input for the program (Web MIDI)"></span>
   <span id="statusRun"></span>
   <span id="statusVersion"></span>
 </footer>
@@ -109,6 +114,13 @@
 <div id="dropHint" hidden>Drop a .BAS file to open it</div>
 <div id="toast" hidden></div>
 <dialog id="disketteDialog"><h3>Diskette</h3><div id="files"></div><div class="dialogButtons"><button id="disketteClose">Close</button></div></dialog>
+<dialog id="serialDialog"><h3>Serial port</h3>
+  <p class="hint">Programs reach the serial ports as COM1 to COM4. <strong>COM1</strong> is a real serial device (a USB serial adapter, say) that you choose here; the browser asks for it once and remembers. <strong>COM2</strong> hears what it sends, and <strong>COM3</strong> and <strong>COM4</strong> are joined by a virtual null modem cable, so a program can be tried with no cable.</p>
+  <label>COM1 device <select id="serialPick"></select></label>
+  <div class="dialogButtons"><button id="serialAdd">Add device&hellip;</button> <button id="serialRename">Rename&hellip;</button> <button id="serialForget">Forget</button></div>
+  <p id="serialDup" class="hint" hidden>Two devices share one USB ID, so the browser cannot tell them apart by anything but their order: give them names, and check which one is which.</p>
+  <p id="serialState"></p>
+  <div class="dialogButtons"><button id="serialClose">Close</button></div></dialog>
 <dialog id="whyDialog"><form method="dialog"><h3 id="whyTitle"></h3><div id="whyBody"></div><p><button>Close</button></p></form></dialog>
 <input type="file" id="fileInput" accept=".bas,.bi,.txt,.mak,.zip,.BAS,.BI,.TXT,.ZIP" hidden>
 

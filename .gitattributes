@@ -12,3 +12,4 @@ fonts/** -text
 /docs.json -text
 /keywords.json -text
 /version.json -text
+/serialworker.js -text
