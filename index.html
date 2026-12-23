@@ -102,6 +102,18 @@
     <span id="speedLabel">Speed: Full</span>
     <select id="speedPick" aria-label="Speed"><option value="">Automatic&nbsp;&nbsp;&nbsp;</option><option value="full">Full&nbsp;&nbsp;&nbsp;</option><option value="classic">Classic&nbsp;&nbsp;&nbsp;</option></select>
   </label>
+  <label class="dialect" title="Where the output of a run goes: the screen, a teletype's paper or a video terminal. Remembered for each dialect; a change to or from the screen or the paper takes effect at the next run." hidden>
+    <span id="displayLabel">Display: Screen</span>
+    <select id="displayPick" aria-label="Display"></select>
+  </label>
+  <label class="dialect" title="The phosphor color of the video terminal. It changes at once." hidden>
+    <span id="phosphorLabel">Phosphor: White</span>
+    <select id="phosphorPick" aria-label="Phosphor color"></select>
+  </label>
+  <label class="dialect" title="How fast output reaches the terminal. It can be changed while a program runs." hidden>
+    <span id="outputLabel">Output: Maximum</span>
+    <select id="outputPick" aria-label="Output speed"></select>
+  </label>
   <span id="statusPos">Ln 1, Col 1</span>
   <span id="statusChars">0 characters</span>
   <span class="grow"></span>
@@ -127,6 +139,8 @@
 <script src="coi.js"></script>
 <script src="shim.js"></script>
 <script src="terminal.js"></script>
+<script src="paper.js"></script>
+<script src="crt.js"></script>
 <script type="module" src="main.js"></script>
 </body>
 </html>

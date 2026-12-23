@@ -13,3 +13,5 @@ fonts/** -text
 /keywords.json -text
 /version.json -text
 /serialworker.js -text
+/paper.js -text
+/crt.js -text

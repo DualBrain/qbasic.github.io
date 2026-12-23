@@ -39,6 +39,7 @@ button.primary { background: var(--accent); color: var(--accent-fg); border-colo
 
 .dialect { display: inline-flex; align-items: center; position: relative; padding: 0 6px; border-radius: 3px; color: var(--fg); cursor: pointer; }
 .dialect:hover { background: var(--panel2); }
+.dialect[hidden] { display: none; }
 .dialect select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .dialect span::after { content: " \25BE"; color: var(--dim); }
 #dialectWhy { padding: 0 6px; font-size: 11px; line-height: 16px; }
