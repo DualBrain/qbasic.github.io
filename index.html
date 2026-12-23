@@ -67,6 +67,11 @@
   </section>
   <div id="splitter" title="Drag to resize"></div>
   <section id="right">
+    <div id="atariKeys" hidden>
+      <div class="pad"><button type="button" data-key="run" title="Run"><svg viewBox="0 0 22 18" aria-hidden="true"><path id="atariRunIcon" d="M6 3l11 6-11 6z"/></svg><span id="atariRunLabel">Run</span></button><button type="button" data-key="step" title="Step"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M4 3l9 6-9 6z"/><path d="M15 3h3v12h-3z"/></svg><span>Step</span></button><button type="button" data-key="slower" title="Slower"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M11 3L3 9l8 6zM19 3l-8 6 8 6z"/></svg><span>Slow</span></button><button type="button" data-key="faster" title="Faster"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M3 3l8 6-8 6zM11 3l8 6-8 6z"/></svg><span>Fast</span></button></div>
+      <div class="pad"><button type="button" data-key="status" aria-pressed="true" title="Show or hide the STATUS region"><span>Stat</span></button><button type="button" data-key="program" aria-pressed="true" title="Show or hide the PROGRAM region"><span>Prog</span></button><button type="button" data-key="stack" aria-pressed="true" title="Show or hide the STACK region"><span>Stack</span></button><button type="button" data-key="variables" aria-pressed="true" title="Show or hide the VARIABLES region"><span>Vars</span></button><button type="button" data-key="output" aria-pressed="true" title="Show or hide the OUTPUT region"><span>Output</span></button><button type="button" data-key="graphics" aria-pressed="true" title="Show or hide the GRAPHICS region"><span>Graph</span></button></div>
+      <div class="pad"><button type="button" data-key="reset" title="Game reset"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M9 2h4v9H9z"/><path d="M4 12h14v4H4z"/></svg><span>Reset</span></button><button type="button" data-key="titles" aria-pressed="true" title="Left difficulty switch: the region titles"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M13 2l4 2-5 8-4-2z"/><path d="M4 12h14v4H4z"/></svg><span>Title</span></button></div>
+    </div>
     <div id="screenWrap">
       <div id="container"><canvas id="screen" tabindex="0"></canvas></div>
       <div id="screenHint"><span>Press <b>F5</b>, or choose <b>Run &#9656; Start</b>, to start the program.</span></div>

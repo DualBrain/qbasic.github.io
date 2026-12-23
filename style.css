@@ -269,3 +269,14 @@ dialog.examplesDialog[open] { display: flex; }
 .statusDisk.on .label { fill: #fff; stroke: #fff; }
 .statusDisk .slash { display: inline; }
 .statusDisk.on .slash { display: none; }
+
+/* the Atari 2600: keys as on the Keyboard Controllers, switches as on the console */
+#atariKeys{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px;background:#1b1b1b;border-bottom:3px solid #6b4a2b}
+#atariKeys[hidden]{display:none}
+#atariKeys .pad{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#atariKeys button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;height:44px;padding:3px 6px;border:1px solid #000;border-radius:5px;background:#333;color:#e8e8e8;font:600 10px/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:inset 0 1px 0 #666,0 2px 0 #000;cursor:pointer}
+#atariKeys button:hover{background:#444}
+#atariKeys button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #666}
+#atariKeys button[aria-pressed="false"]{color:#888;background:#262626}
+#atariKeys button[aria-pressed="true"]{border-bottom:2px solid #d17763}
+#atariKeys svg{width:18px;height:15px;fill:currentColor}
